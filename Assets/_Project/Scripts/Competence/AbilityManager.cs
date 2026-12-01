@@ -1,24 +1,18 @@
-
+using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
-using UnityEngine;
 
 public class AbilityManager : MonoBehaviour
 {
-    [Header("Liste des capacites")]
     [SerializeField] private List<AbilityData> abilities = new List<AbilityData>();
-
-    [Header("References")]
     [SerializeField] private Animator animator;
     [SerializeField] private Transform target;
     [SerializeField] private Transform projectileSpawnPoint;
 
     private readonly HashSet<AbilityData> coolingDown = new HashSet<AbilityData>();
-
     public IReadOnlyList<AbilityData> Abilities => abilities;
-
     public event Action<AbilityData, float> OnCooldownStarted;
     public event Action<AbilityData> OnCooldownFinished;
 
@@ -34,54 +28,22 @@ public class AbilityManager : MonoBehaviour
     {
         StopAllCoroutines();
         coolingDown.Clear();
-
-        for (int i = 0; i < abilities.Count; i++)
-        {
-            if (abilities[i] == null)
-                Debug.LogWarning($"AbilityManager : ERREUR capacite absente {i}", this);
-        }
-
-        Debug.Log($"AbilityManager : {abilities.Count} capacites initialisees", this);
     }
 
     // Utilisation via identifiant
     public bool TryUseAbility(int abilityIndex)
     {
         if (abilityIndex < 0 || abilityIndex >= abilities.Count)
-        {
-            Debug.LogWarning("AbilityManager : ERREUR identifiant invalide", this);
             return false;
-        }
 
-        return TryUseAbility(abilities[abilityIndex]);
+        AbilityData ability = abilities[abilityIndex];
+        return TryUseAbility(ability);
     }
 
-    // Utilisation via ressource AbilityData
     public bool TryUseAbility(AbilityData ability)
     {
-        if (ability == null || !abilities.Contains(ability))
+        if (ability == null || coolingDown.Contains(ability))
             return false;
-
-        if (coolingDown.Contains(ability))
-            return false;
-
-        if (animator == null || target == null || projectileSpawnPoint == null)
-        {
-            Debug.LogError("AbilityManager : ERREUR reference manquante", this);
-            return false;
-        }
-
-        if (ability.projectilePrefab == null)
-        {
-            Debug.LogWarning($"Aucun projectile assigne a {ability.abilityName}", this);
-            return false;
-        }
-
-        if (ability.projectileSpeed <= 0f)
-        {
-            Debug.LogWarning($"Vitesse invalide pour {ability.abilityName}", this);
-            return false;
-        }
 
         LaunchAbility(ability);
         return true;
@@ -90,9 +52,8 @@ public class AbilityManager : MonoBehaviour
     private void LaunchAbility(AbilityData ability)
     {
         // Animation du joueur
-        if (!string.IsNullOrEmpty(ability.animationTrigger))
+        if (ability.animationTrigger != "")
         {
-            animator.ResetTrigger(ability.animationTrigger);
             animator.SetTrigger(ability.animationTrigger);
         }
 
@@ -104,7 +65,17 @@ public class AbilityManager : MonoBehaviour
         GameObject projectile = Instantiate(ability.projectilePrefab, startPosition, projectileSpawnPoint.rotation);
 
         // Couleur du projectile en fonction de sa nature
-        ApplyProjectileColor(projectile, ability.effectColor);
+        Renderer[] rends = projectile.GetComponentsInChildren<Renderer>();
+
+        foreach (Renderer r in rends)
+        {
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+            r.GetPropertyBlock(block);
+            block.SetColor("_Color", ability.effectColor);
+            block.SetColor("_BaseColor", ability.effectColor);
+            r.SetPropertyBlock(block);
+        }
 
         float distance = Vector3.Distance(startPosition, targetPosition);
         float duration = distance / ability.projectileSpeed;
@@ -116,23 +87,6 @@ public class AbilityManager : MonoBehaviour
         {
             OnProjectileImpact(projectile, ability, targetPosition);
         });
-    }
-
-    private void ApplyProjectileColor(GameObject projectile, Color color)
-    {
-        Renderer[] renderers = projectile.GetComponentsInChildren<Renderer>();
-
-        MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-
-        foreach (Renderer renderer in renderers)
-        {
-            renderer.GetPropertyBlock(propertyBlock);
-
-            propertyBlock.SetColor("_BaseColor", color);
-            propertyBlock.SetColor("_Color", color);
-
-            renderer.SetPropertyBlock(propertyBlock);
-        }
     }
 
     private void OnProjectileImpact(GameObject projectile, AbilityData ability, Vector3 impactPosition)
@@ -149,28 +103,29 @@ public class AbilityManager : MonoBehaviour
         {
             Instantiate(ability.impactPrefab, impactPosition, Quaternion.identity);
         }
-
-        if (projectile != null)
-            Destroy(projectile);
+     
+        Destroy(projectile);
     }
 
     // Cooldown
     private void StartCooldown(AbilityData ability)
     {
-        if (ability.cooldown <= 0f)
+        if (ability.cooldown <= 0)
         {
             OnCooldownFinished?.Invoke(ability);
             return;
         }
 
-        coolingDown.Add(ability);
+        if (!coolingDown.Contains(ability))
+        {
+            coolingDown.Add(ability);
+            OnCooldownStarted?.Invoke(ability, ability.cooldown);
 
-        OnCooldownStarted?.Invoke(ability, ability.cooldown);
-
-        StartCoroutine(CooldownRoutine(ability));
+            StartCoroutine(Cooldown(ability));
+        }
     }
 
-    private IEnumerator CooldownRoutine(AbilityData ability)
+    private IEnumerator Cooldown(AbilityData ability)
     {
         yield return new WaitForSeconds(ability.cooldown);
 
@@ -181,11 +136,17 @@ public class AbilityManager : MonoBehaviour
 
     public bool IsAbilityAvailable(AbilityData ability)
     {
-        return ability != null && abilities.Contains(ability) && !coolingDown.Contains(ability);
+        if (ability == null)
+            return false;
+
+        return abilities.Contains(ability) && !coolingDown.Contains(ability);
     }
 
     public float GetCooldownDuration(AbilityData ability)
     {
-        return ability != null ? ability.cooldown : 0f;
+        if (ability == null)
+            return 0;
+
+        return ability.cooldown;
     }
 }

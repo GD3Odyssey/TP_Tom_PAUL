@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfcc4d14713359e4a9421392ad7de9c0, type: 3}
-  m_Name: IceBall
+  m_Name: SO_FireBall
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Glace
-  description: Envoi une boule de glace
+  abilityName: Feu
+  description: Envoi une boule de feu
   icon: {fileID: 0}
-  damage: 50
-  cooldown: 5
-  projectileSpeed: 8
-  effectColor: {r: 0, g: 0.34434605, b: 1, a: 1}
+  damage: 30
+  cooldown: 3
+  projectileSpeed: 12
+  effectColor: {r: 1, g: 0.67341805, b: 0, a: 1}
   projectilePrefab: {fileID: 4780664828754160133, guid: b133e8e8389287645bdb75db502bcdc1, type: 3}
-  impactPrefab: {fileID: 7275548786892498063, guid: 5bc9a0bf98f67d240a936bf476ba2082, type: 3}
-  animationTrigger: Attack2H
+  impactPrefab: {fileID: 162584487599433031, guid: 39f852c28f9c3fd45a427c24f3564ba7, type: 3}
+  animationTrigger: Attack1H

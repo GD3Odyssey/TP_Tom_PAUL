@@ -11,7 +11,7 @@ public class HealthBarUI : MonoBehaviour
     [SerializeField] private Image fillImage;
     [SerializeField] private TMP_Text healthText;
 
-    [Header("Animation smooth de la barre de vie")]
+    [Header("Animation smooth de la barre ")]
     [SerializeField] private float animationDuration = 0.3f;
     [SerializeField] private Ease animationEase = Ease.OutQuad;
 
@@ -66,11 +66,9 @@ public class HealthBarUI : MonoBehaviour
 
         float normalizedHealth = Mathf.Clamp01(currentHealth / maxHealth);
 
-        // Mise à jour de la valeur vie
         if (healthText != null)
         {
-            healthText.text =
-                $"{Mathf.CeilToInt(currentHealth)} / {Mathf.CeilToInt(maxHealth)}";
+            healthText.text = $"{Mathf.CeilToInt(currentHealth)} / {Mathf.CeilToInt(maxHealth)}";
         }
 
         fillTween?.Kill();

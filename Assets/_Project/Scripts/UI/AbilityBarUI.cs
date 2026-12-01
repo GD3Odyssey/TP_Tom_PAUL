@@ -19,27 +19,6 @@ public class AbilityBarUI : MonoBehaviour
 
     public void GenerateButtons()
     {
-        if (abilityManager == null)
-        {
-            Debug.LogError("AbilityBarUI : ERREUR AbilityManager non assigne", this);
-            return;
-        }
-
-        if (abilityButtonPrefab == null)
-        {
-            Debug.LogError("AbilityBarUI : ERREUR prefab AbilityButton non assigne", this);
-            return;
-        }
-
-        if (buttonContainer == null)
-        {
-            Debug.LogError("AbilityBarUI : ERREUR conteneur de boutons non assigne", this);
-            return;
-        }
-
-        // Securite au cas ou il y a les anciens boutons
-        ClearGeneratedButtons();
-
         // Recuperation des competences
         IReadOnlyList<AbilityData> abilities = abilityManager.Abilities;
 
@@ -48,38 +27,15 @@ public class AbilityBarUI : MonoBehaviour
         {
             AbilityData ability = abilities[i];
 
-            if (ability == null)
-            {
-                Debug.LogWarning($"AbilityBarUI : ERREUR competence manquante a l'index {i}", this);
-
-                continue;
-            }
-
             // Creation du bouton
             AbilityButtonUI newButton = Instantiate(abilityButtonPrefab, buttonContainer);
 
             newButton.name = $"AbilityButton_{ability.abilityName}";
-
-            // Initialisation du bouton
             newButton.Setup(ability, abilityManager);
-
             generatedButtons.Add(newButton);
         }
 
-        // Actualisation du layout
         LayoutRebuilder.ForceRebuildLayoutImmediate(buttonContainer as RectTransform);
-
         Debug.Log($"AbilityBarUI : {generatedButtons.Count} boutons generes", this);
-    }
-
-    private void ClearGeneratedButtons()
-    {
-        foreach (AbilityButtonUI button in generatedButtons)
-        {
-            if (button != null)
-                Destroy(button.gameObject);
-        }
-
-        generatedButtons.Clear();
     }
 }

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2255149646717663763}
   - component: {fileID: 521029801518476371}
   m_Layer: 5
-  m_Name: AbilityButton
+  m_Name: P_AbilityButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

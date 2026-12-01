@@ -49,20 +49,16 @@ public class AbilityButtonUI : MonoBehaviour
 
         if (ability == null || abilityManager == null || iconImage == null || button == null || canvasGroup == null || cooldownOverlay == null)
         {
-            Debug.LogError($"AbilityButtonUI : ERREUR reference manquante sur {gameObject.name}", this);
-
             button.interactable = false;
             return;
         }
 
-        // Affichage
         if (ability.icon != null)
             iconImage.sprite = ability.icon;
 
         if (abilityNameText != null)
             abilityNameText.text = ability.abilityName;
 
-        // Etat initial
         cooldownOverlay.fillAmount = 0f;
         canvasGroup.alpha = 1f;
         button.interactable = true;
@@ -82,7 +78,7 @@ public class AbilityButtonUI : MonoBehaviour
         abilityManager.TryUseAbility(ability);
     }
 
-    // Cooldown
+    // gestion du cooldown
     private void HandleCooldownStarted(AbilityData data, float duration)
     {
         if (data != ability)
@@ -93,18 +89,17 @@ public class AbilityButtonUI : MonoBehaviour
 
         button.interactable = false;
 
-        // L'overlay se vide progressivement pendant le cooldown
+        // L'overlay se vide progressivement pendant le cooldown (feedback visuel)
         cooldownOverlay.fillAmount = 1f;
 
         fillTween = cooldownOverlay .DOFillAmount(0f, duration).SetEase(Ease.Linear);
 
-        // Le bouton retrouve progressivement sa couleur
         canvasGroup.alpha = disabledAlpha;
 
         alphaTween = canvasGroup .DOFade(1f, duration).SetEase(Ease.Linear);
     }
 
-    // Fin du cooldown
+    // Fin du cooldown, capacite reutilisable
     private void HandleCooldownFinished(AbilityData data)
     {
         if (data != ability)

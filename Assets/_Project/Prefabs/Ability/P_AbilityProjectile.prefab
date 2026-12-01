@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1332223819957017225}
   - component: {fileID: 1122675571370402222}
   m_Layer: 0
-  m_Name: AbilityProjectile
+  m_Name: P_AbilityProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

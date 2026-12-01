@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfcc4d14713359e4a9421392ad7de9c0, type: 3}
-  m_Name: FireBall
+  m_Name: SO_Lightning
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  abilityName: Feu
-  description: Envoi une boule de feu
+  abilityName: Eclair
+  description: "Envoi un \xE9clair sur la cible"
   icon: {fileID: 0}
-  damage: 30
-  cooldown: 3
-  projectileSpeed: 12
-  effectColor: {r: 1, g: 0.67341805, b: 0, a: 1}
+  damage: 80
+  cooldown: 8
+  projectileSpeed: 15
+  effectColor: {r: 1, g: 0.9947701, b: 0.3830188, a: 1}
   projectilePrefab: {fileID: 4780664828754160133, guid: b133e8e8389287645bdb75db502bcdc1, type: 3}
-  impactPrefab: {fileID: 162584487599433031, guid: 39f852c28f9c3fd45a427c24f3564ba7, type: 3}
+  impactPrefab: {fileID: 8762405910555896786, guid: fcb74f28d107e284e80af037bfec14ca, type: 3}
   animationTrigger: Attack1H
