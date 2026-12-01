@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Eclair
   description: "Envoi un \xE9clair sur la cible"
-  icon: {fileID: 0}
+  icon: {fileID: -2140971743, guid: e662af4e70c9e4d40b6f296d8f529e2c, type: 3}
   damage: 80
   cooldown: 8
   projectileSpeed: 15

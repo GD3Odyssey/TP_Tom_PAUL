@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Glace
   description: Envoi une boule de glace
-  icon: {fileID: 0}
+  icon: {fileID: 1188029676, guid: 91440b7a9c86a264f82e9fdd13a15df5, type: 3}
   damage: 50
   cooldown: 5
   projectileSpeed: 8

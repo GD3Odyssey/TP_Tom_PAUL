@@ -4,10 +4,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthBarUI : MonoBehaviour
+public class S_HealthBarUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Health health;
+    [SerializeField] private S_Health health;
     [SerializeField] private Image fillImage;
     [SerializeField] private TMP_Text healthText;
 

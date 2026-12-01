@@ -2,7 +2,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewAbility", menuName = "Abilities/Ability Data")]
-public class AbilityData : ScriptableObject
+public class SO_AbilityData : ScriptableObject
 {
     [Header("Infos")]
     public string abilityName;

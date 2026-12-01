@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TestAnimator : MonoBehaviour
+public class S_TestAnimator : MonoBehaviour
 {
     private Animator _animator;
 
@@ -22,17 +22,17 @@ public class TestAnimator : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            GetComponent<AbilityManager>().TryUseAbility(0);
+            GetComponent<S_AbilityManager>().TryUseAbility(0);
         }
 
         if (Input.GetKeyDown(KeyCode.X))
         {
-            GetComponent<AbilityManager>().TryUseAbility(1);
+            GetComponent<S_AbilityManager>().TryUseAbility(1);
         }
 
         if (Input.GetKeyDown(KeyCode.C))
         {
-            GetComponent<AbilityManager>().TryUseAbility(2);
+            GetComponent<S_AbilityManager>().TryUseAbility(2);
         }
     }
 

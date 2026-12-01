@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AbilityButtonUI : MonoBehaviour
+public class S_AbilityButtonUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Image iconImage;
@@ -16,13 +16,13 @@ public class AbilityButtonUI : MonoBehaviour
     [Header("Cooldown smooth")]
     [SerializeField] private float disabledAlpha = 0.4f;
 
-    private AbilityData ability;
-    private AbilityManager abilityManager;
+    private SO_AbilityData ability;
+    private S_AbilityManager abilityManager;
 
     private Tween fillTween;
     private Tween alphaTween;
 
-    public void Setup(AbilityData data, AbilityManager manager)
+    public void Setup(SO_AbilityData data, S_AbilityManager manager)
     {
         ability = data;
         abilityManager = manager;
@@ -79,7 +79,7 @@ public class AbilityButtonUI : MonoBehaviour
     }
 
     // gestion du cooldown
-    private void HandleCooldownStarted(AbilityData data, float duration)
+    private void HandleCooldownStarted(SO_AbilityData data, float duration)
     {
         if (data != ability)
             return;
@@ -100,7 +100,7 @@ public class AbilityButtonUI : MonoBehaviour
     }
 
     // Fin du cooldown, capacite reutilisable
-    private void HandleCooldownFinished(AbilityData data)
+    private void HandleCooldownFinished(SO_AbilityData data)
     {
         if (data != ability)
             return;

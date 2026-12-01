@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class S_Health : MonoBehaviour
 {
     [Header("Points de vie")]
     [SerializeField] private float maxHealth = 100f;

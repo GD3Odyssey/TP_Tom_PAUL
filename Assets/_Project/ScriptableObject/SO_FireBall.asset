@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Feu
   description: Envoi une boule de feu
-  icon: {fileID: 0}
+  icon: {fileID: 96539264, guid: e67899cf2a4467c40a29e8fad0eef51c, type: 3}
   damage: 30
   cooldown: 3
   projectileSpeed: 12

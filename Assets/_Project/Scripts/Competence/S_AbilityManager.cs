@@ -4,17 +4,17 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 
-public class AbilityManager : MonoBehaviour
+public class S_AbilityManager : MonoBehaviour
 {
-    [SerializeField] private List<AbilityData> abilities = new List<AbilityData>();
+    [SerializeField] private List<SO_AbilityData> abilities = new List<SO_AbilityData>();
     [SerializeField] private Animator animator;
     [SerializeField] private Transform target;
     [SerializeField] private Transform projectileSpawnPoint;
 
-    private readonly HashSet<AbilityData> coolingDown = new HashSet<AbilityData>();
-    public IReadOnlyList<AbilityData> Abilities => abilities;
-    public event Action<AbilityData, float> OnCooldownStarted;
-    public event Action<AbilityData> OnCooldownFinished;
+    private readonly HashSet<SO_AbilityData> coolingDown = new HashSet<SO_AbilityData>();
+    public IReadOnlyList<SO_AbilityData> Abilities => abilities;
+    public event Action<SO_AbilityData, float> OnCooldownStarted;
+    public event Action<SO_AbilityData> OnCooldownFinished;
 
     private void Awake()
     {
@@ -36,11 +36,11 @@ public class AbilityManager : MonoBehaviour
         if (abilityIndex < 0 || abilityIndex >= abilities.Count)
             return false;
 
-        AbilityData ability = abilities[abilityIndex];
+        SO_AbilityData ability = abilities[abilityIndex];
         return TryUseAbility(ability);
     }
 
-    public bool TryUseAbility(AbilityData ability)
+    public bool TryUseAbility(SO_AbilityData ability)
     {
         if (ability == null || coolingDown.Contains(ability))
             return false;
@@ -49,7 +49,7 @@ public class AbilityManager : MonoBehaviour
         return true;
     }
 
-    private void LaunchAbility(AbilityData ability)
+    private void LaunchAbility(SO_AbilityData ability)
     {
         // Animation du joueur
         if (ability.animationTrigger != "")
@@ -89,7 +89,7 @@ public class AbilityManager : MonoBehaviour
         });
     }
 
-    private void OnProjectileImpact(GameObject projectile, AbilityData ability, Vector3 impactPosition)
+    private void OnProjectileImpact(GameObject projectile, SO_AbilityData ability, Vector3 impactPosition)
     {
         // Application des degats
 
@@ -108,7 +108,7 @@ public class AbilityManager : MonoBehaviour
     }
 
     // Cooldown
-    private void StartCooldown(AbilityData ability)
+    private void StartCooldown(SO_AbilityData ability)
     {
         if (ability.cooldown <= 0)
         {
@@ -125,7 +125,7 @@ public class AbilityManager : MonoBehaviour
         }
     }
 
-    private IEnumerator Cooldown(AbilityData ability)
+    private IEnumerator Cooldown(SO_AbilityData ability)
     {
         yield return new WaitForSeconds(ability.cooldown);
 
@@ -134,7 +134,7 @@ public class AbilityManager : MonoBehaviour
         OnCooldownFinished?.Invoke(ability);
     }
 
-    public bool IsAbilityAvailable(AbilityData ability)
+    public bool IsAbilityAvailable(SO_AbilityData ability)
     {
         if (ability == null)
             return false;
@@ -142,7 +142,7 @@ public class AbilityManager : MonoBehaviour
         return abilities.Contains(ability) && !coolingDown.Contains(ability);
     }
 
-    public float GetCooldownDuration(AbilityData ability)
+    public float GetCooldownDuration(SO_AbilityData ability)
     {
         if (ability == null)
             return 0;

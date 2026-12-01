@@ -1,16 +1,16 @@
-
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AbilityBarUI : MonoBehaviour
+public class S_AbilityBarUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private AbilityManager abilityManager;
-    [SerializeField] private AbilityButtonUI abilityButtonPrefab;
+    [SerializeField] private S_AbilityManager abilityManager;
+    [SerializeField] private S_AbilityButtonUI abilityButtonPrefab;
     [SerializeField] private Transform buttonContainer;
 
-    private readonly List<AbilityButtonUI> generatedButtons = new List<AbilityButtonUI>();
+    private readonly List<S_AbilityButtonUI> generatedButtons = new List<S_AbilityButtonUI>();
 
     private void Start()
     {
@@ -20,15 +20,15 @@ public class AbilityBarUI : MonoBehaviour
     public void GenerateButtons()
     {
         // Recuperation des competences
-        IReadOnlyList<AbilityData> abilities = abilityManager.Abilities;
+        IReadOnlyList<SO_AbilityData> abilities = abilityManager.Abilities;
 
         // Generation automatique en fonction du nombre de competences
         for (int i = 0; i < abilities.Count; i++)
         {
-            AbilityData ability = abilities[i];
+            SO_AbilityData ability = abilities[i];
 
             // Creation du bouton
-            AbilityButtonUI newButton = Instantiate(abilityButtonPrefab, buttonContainer);
+            S_AbilityButtonUI newButton = Instantiate(abilityButtonPrefab, buttonContainer);
 
             newButton.name = $"AbilityButton_{ability.abilityName}";
             newButton.Setup(ability, abilityManager);
